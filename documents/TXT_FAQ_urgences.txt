@@ -1,0 +1,159 @@
+Question :
+Qu'est-ce que le Forfait Patient Urgences (FPU) ?
+
+Réponse :
+
+Le Forfait Patient Urgences (FPU) est une participation financière due par le patient lors d'un passage aux urgences non suivi d'une hospitalisation.
+
+Le FPU a été mis en place dans le cadre de la réforme du financement des urgences.
+
+Il remplace l'ancien ticket modérateur des urgences.
+
+Le montant du FPU est identique sur l'ensemble du territoire français.
+
+------------------------------------------------------------
+
+Question :
+Quel est le montant du FPU ?
+
+Réponse :
+
+Depuis mars 2026, le montant du Forfait Patient Urgences (FPU) est fixé à 23 euros.
+
+Un montant réduit peut être appliqué dans certaines situations prévues par la réglementation.
+
+Le montant du FPU est indépendant du coût réel des soins réalisés pendant le passage aux urgences.
+
+------------------------------------------------------------
+
+Question :
+Qui est exonéré du paiement du FPU ?
+
+Réponse :
+
+Certaines catégories de patients peuvent être exonérées du paiement du Forfait Patient Urgences.
+
+Parmi elles figurent notamment :
+
+- les bénéficiaires de l'Aide Médicale de l'État (AME) ;
+- certaines femmes enceintes ;
+- certains nouveau-nés ;
+- les victimes d'actes de terrorisme ;
+- certaines personnes bénéficiant d'une prise en charge spécifique par l'Assurance Maladie.
+
+Les conditions exactes d'exonération sont définies par la réglementation en vigueur.
+
+------------------------------------------------------------
+
+Question :
+Le forfait patient urgences est-il pris en charge par l'Assurance Maladie ?
+
+Réponse :
+
+Le Forfait Patient Urgences n'est généralement pas pris en charge à 100 % par l'Assurance Maladie obligatoire.
+
+Il correspond à une participation financière du patient.
+
+Selon la situation du patient, il peut être pris en charge par une complémentaire santé ou faire l'objet d'une exonération.
+
+------------------------------------------------------------
+
+Question :
+Quels suppléments peuvent être facturés lors d'un passage aux urgences ?
+
+Réponse :
+
+Plusieurs suppléments peuvent être facturés dans le cadre de la réforme du financement des urgences.
+
+Parmi les principaux suppléments figurent :
+
+- le supplément avis spécialiste aux urgences (SAS) ;
+- le supplément prise en charge pédiatrique (PE1) ;
+- le supplément prise en charge pédiatrique + (PE2) ;
+- les suppléments liés à certaines situations particulières définies par les arrêtés réglementaires.
+
+La facturation dépend du diagnostic, de l'âge du patient et des actes réalisés.
+
+------------------------------------------------------------
+
+Question :
+Quand un supplément SAS est-il facturé ?
+
+Réponse :
+
+Le supplément SAS signifie « Supplément Avis Spécialiste aux urgences ».
+
+Il peut être facturé lorsqu'un médecin spécialiste intervient directement auprès du patient à la demande du médecin urgentiste.
+
+Le spécialiste doit avoir effectivement examiné le patient.
+
+Le supplément SAS ne peut pas être facturé seul et doit respecter les conditions prévues par la réglementation.
+
+------------------------------------------------------------
+
+Question :
+Quelle différence existe entre PE1 et PE2 ?
+
+Réponse :
+
+PE1 correspond au supplément « Prise en charge pédiatrique ».
+
+PE2 correspond au supplément « Prise en charge pédiatrique + ».
+
+Le supplément PE1 est facturable lorsque le diagnostic du patient appartient à la liste 1 prévue par la réglementation.
+
+Le supplément PE2 est facturable lorsque le diagnostic du patient appartient à la liste 2 prévue par la réglementation.
+
+Les suppléments PE1 et PE2 ne sont pas cumulables.
+
+------------------------------------------------------------
+
+Question :
+Quels diagnostics figurent dans la liste PE2 ?
+
+Réponse :
+
+La liste PE2 contient des diagnostics CIM-10 définis par la réglementation hospitalière.
+
+Ces diagnostics permettent la facturation du supplément « Prise en charge pédiatrique + ».
+
+La liste complète figure dans les documents réglementaires et dans le fichier Liste PE2.xlsx.
+
+Par exemple, certains diagnostics infectieux, pédiatriques ou spécialisés peuvent appartenir à cette liste.
+
+------------------------------------------------------------
+
+Question :
+Quel est le rôle de l'ATIH dans la facturation hospitalière ?
+
+Réponse :
+
+ATIH signifie Agence Technique de l'Information sur l'Hospitalisation.
+
+L'ATIH produit et diffuse des référentiels utilisés pour le financement et la facturation hospitalière.
+
+L'ATIH participe à la production des nomenclatures, des guides techniques et des règles de transmission des données hospitalières.
+
+Ses documents sont utilisés par les établissements de santé pour appliquer correctement les règles de facturation.
+
+------------------------------------------------------------
+
+Question :
+Comment est calculé le coût d'un passage aux urgences ?
+
+Réponse :
+
+Le coût d'un passage aux urgences dépend de plusieurs éléments.
+
+Parmi les principaux facteurs figurent :
+
+- l'âge du patient ;
+- le forfait patient urgences (FPU) ;
+- les forfaits activité urgences (FU) ;
+- les suppléments éventuels comme SAS, PE1 ou PE2 ;
+- les actes réalisés ;
+- les examens biologiques ;
+- l'imagerie médicale ;
+- le niveau de gravité du patient.
+
+Le montant final dépend de la combinaison de ces différents éléments de facturation.
