@@ -1,12 +1,11 @@
-1.Qu'est-ce que le Forfait Patient Urgences (FPU) ?
-2.Quels suppléments peuvent être facturés après un passage aux urgences ?
-3.Comment est calculé le coût d'un passage aux urgences ?
-4.Quand un supplément SAS est-il facturé ?
-5.Qui est exonéré du FPU ?
-6.L'acte GAJA002 ouvre-t-il droit au supplément SU2 ?
-7.Le choléra sans précision (A00.9) permet-il la facturation du supplément PE2 ?
-8.Le forfait patient urgences est-il pris en charge par l'Assurance Maladie ?
-9.Qui est exonéré du paiement du FPU ?
-10.Quelle différence existe entre PE1 et PE2 ?
-
+1.Le forfait patient urgences est-il pris en charge par l'Assurance Maladie ?
+2.À quoi sert la réforme du financement des urgences ?
+3.Qu'est-ce qu'un forfait âge urgences (FU) ?
+4.Qu'est-ce que le Forfait Patient Urgences (FPU) ?
+5.Quels suppléments peuvent être facturés après un passage aux urgences ?
+6.Peut-on facturer plusieurs suppléments pour un même passage aux urgences ?
+7.Quelle est la différence entre le forfait patient urgences (FPU) et le forfait âge urgences (FU) ?
+8.Qui est exonéré du FPU ?
+9.Comment est calculé le coût d'un passage aux urgences ?
+10.Que se passe-t-il si un patient est hospitalisé après son passage aux urgences ?
 

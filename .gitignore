@@ -1,4 +1,6 @@
 venv/
 __pycache__/
-chroma_db/
+*.pyc
+
 output/
+chroma_db/

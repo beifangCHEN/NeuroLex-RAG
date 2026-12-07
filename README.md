@@ -18,7 +18,7 @@ J'ai découvert que ces suppléments ne sont pas facturés au hasard. Ils repose
 - des listes CIM-10 officielles ;
 - des référentiels de facturation hospitalière.
 
-Le projet NeuroLex RAG est né de cette problématique réelle.
+Je me suis alors demandé s'il était possible de développer un projet NeuroLex RAG capable de répondre à des problématiques réelles de facturation hospitalière.
 
 L'objectif est de construire un système RAG capable de répondre à des questions relatives à la facturation des urgences hospitalières françaises à partir d'un corpus documentaire réglementaire tout en affichant les sources utilisées.
 
@@ -70,43 +70,7 @@ L'utilisation de plusieurs formats permet de vérifier que le système fonctionn
 
 # Architecture du système
 
-Documents
-
-↓
-
-Parsing
-
-↓
-
-JSON
-
-↓
-
-Chunking
-
-↓
-
-Embeddings
-
-↓
-
-ChromaDB
-
-↓
-
-Recherche vectorielle
-
-↓
-
-Qwen 2.5 (Ollama)
-
-↓
-
-Réponse
-
-↓
-
-Sources
+Documents -> Parsing -> Chunking -> Embeddings -> ChromaDB -> Recherche vectorielle -> Qwen 2.5 (Ollama) -> Réponse + Sources
 
 ---
 
@@ -200,120 +164,19 @@ pour chaque passage.
 
 Pipeline :
 
-Question
-
-↓
-
-Recherche vectorielle
-
-↓
-
-Passages pertinents
-
-↓
-
-Qwen 2.5
-
-↓
-
-Réponse
-
-↓
-
-Sources
+Question -> Recherche vectorielle -> Passages pertinents -> Qwen 2.5 -> Réponse -> Sources
 
 ## Étape 6 – Interface Web
 
 Application Streamlit permettant :
 
-- poser une question ;
-- afficher une réponse ;
-- afficher les sources ;
-- consulter les statistiques du corpus ;
-- visualiser les résultats des tests.
-
----
-
-# Questions de validation
-
-1. Qu'est-ce que le Forfait Patient Urgences (FPU) ?
-2. Quels suppléments peuvent être facturés après un passage aux urgences ?
-3. Comment est calculé le coût d'un passage aux urgences ?
-4. Quand un supplément SAS est-il facturé ?
-5. Qui est exonéré du FPU ?
-6. L'acte GAJA002 ouvre-t-il droit au supplément SU2 ?
-7. Le choléra sans précision (A00.9) permet-il la facturation du supplément PE2 ?
-8. Le forfait patient urgences est-il pris en charge par l'Assurance Maladie ?
-9. Qui est exonéré du paiement du FPU ?
-10. Quelle différence existe entre PE1 et PE2 ?
-
----
-
-# Évaluation
-
-| Question | Résultat | Pourquoi ? |
-|-----------|-----------|-----------|
-| Qu'est-ce que le Forfait Patient Urgences (FPU) ? | ✅ | Le système retrouve plusieurs documents pertinents et fournit une définition cohérente du FPU. |
-| Quels suppléments peuvent être facturés après un passage aux urgences ? | ✅ | Le système identifie correctement la thématique des suppléments, même si la liste n'est pas totalement exhaustive. |
-| Comment est calculé le coût d'un passage aux urgences ? | ⚠️ | La réponse est globalement cohérente mais reste trop générale et manque de précision réglementaire. |
-| Quand un supplément SAS est-il facturé ? | ⚠️ | Le système retrouve le terme SAS mais la définition produite n'est pas totalement exacte. |
-| Qui est exonéré du FPU ? | ⚠️ | Le sujet est identifié mais les documents décrivant les exonérations ne sont pas correctement exploités. |
-| L'acte GAJA002 ouvre-t-il droit au supplément SU2 ? | ❌ | Question très spécifique liée à un acte CCAM. Le système ne retrouve pas l'information attendue. |
-| Le choléra sans précision (A00.9) permet-il la facturation du supplément PE2 ? | ❌ | Les listes PE1/PE2 sont présentes dans le corpus mais ne sont pas correctement exploitées par la recherche sémantique. |
-| Le forfait patient urgences est-il pris en charge par l'Assurance Maladie ? | ✅ | La réponse est globalement correcte concernant la prise en charge du FPU. |
-| Qui est exonéré du paiement du FPU ? | ⚠️ | Le système comprend la thématique du FPU mais la réponse reste incomplète. |
-| Quelle différence existe entre PE1 et PE2 ? | ❌ | Les documents PE1/PE2 sont indexés mais les passages pertinents ne sont pas retrouvés. |
-
----
-
-# Résultats
-
-Le système est capable :
-
-- d'interroger un corpus documentaire local ;
-- de retrouver des passages documentaires ;
-- de générer une réponse à partir du contexte retrouvé ;
-- d'afficher les sources utilisées ;
-- de fonctionner entièrement en local.
-
-Le prototype est aujourd'hui fonctionnel de bout en bout.
-
----
-
-# Analyse critique
-
-Les tests montrent que les limitations du système ne proviennent pas principalement du modèle de langage.
-
-Le principal problème est la qualité du retrieval.
-
-Dans plusieurs cas, des documents pertinents existent dans le corpus mais les passages réellement utiles ne sont pas sélectionnés lors de la recherche vectorielle.
-
-Cette expérience m'a permis de comprendre qu'un système RAG dépend autant de la qualité du moteur de recherche documentaire que du modèle de langage utilisé.
-
----
-
-# Limites
-
-Les principales limites observées concernent :
-
-- la qualité du retrieval ;
-- certaines questions relatives aux listes réglementaires PE1 et PE2 ;
-- les questions nécessitant une recherche exacte sur les codes CIM-10 ;
-- les réponses liées à certains montants ou cas particuliers ;
-- les questions très spécifiques liées aux actes CCAM.
-
----
-
-# Pistes d'amélioration
-
-- amélioration du retrieval ;
-- comparaison de plusieurs modèles d'embedding ;
-- découpage par paragraphes ou par titres ;
-- reranking des passages ;
-- moteur spécifique pour les listes PE1, PE2 et SU2 ;
-- recherche dédiée aux codes CIM-10 ;
-- historique des conversations ;
-- dashboard analytique plus complet.
+- une présentation du contexte métier ;
+- une visualisation des principaux forfaits et suppléments ;
+- la saisie d'une question ;
+- le choix parmi plusieurs questions de test ;
+- l'affichage de la réponse ;
+- l'affichage des sources et des extraits utilisés ;
+- la consultation des statistiques du corpus.
 
 ---
 
@@ -359,6 +222,96 @@ streamlit run app.py
 3. Cliquer sur « Envoyer ».
 4. Consulter la réponse générée.
 5. Vérifier les sources affichées sous la réponse.
+
+---
+
+# Évaluation
+
+| Question | Résultat | Pourquoi ? |
+|-----------|-----------|-----------|
+| Le forfait patient urgences est-il pris en charge par l'Assurance Maladie ? | ✅ | Le système retrouve un passage indiquant que le FPU reste à la charge du patient ou de sa complémentaire santé et produit une réponse cohérente. |
+| À quoi sert la réforme du financement des urgences ? | ✅ | Plusieurs documents sur la réforme sont retrouvés et le système explique correctement l'objectif général de réorganisation du financement et de la facturation. |
+| Qu'est-ce qu'un forfait âge urgences (FU) ? | ✅ | Le système retrouve un passage précisant que plusieurs forfaits existent selon l'âge du patient et qu'ils sont pris en charge à 100 %. |
+| Qu'est-ce que le Forfait Patient Urgences (FPU) ? | ⚠️ | Le système retrouve des documents pertinents mais la définition produite reste partiellement inexacte. |
+| Quels suppléments peuvent être facturés après un passage aux urgences ? | ⚠️ | La thématique est correctement identifiée mais la liste des suppléments reste incomplète. |
+| Peut-on facturer plusieurs suppléments pour un même passage aux urgences ? | ⚠️ | Le système comprend le sujet et répond positivement, mais la justification réglementaire reste insuffisante. |
+| Quelle est la différence entre le forfait patient urgences (FPU) et le forfait âge urgences (FU) ? | ⚠️ | Les deux notions sont distinguées mais certaines explications restent imprécises. |
+| Qui est exonéré du FPU ? | ⚠️ | Le sujet est identifié mais les documents décrivant les exonérations ne sont pas retrouvés correctement. |
+| Comment est calculé le coût d'un passage aux urgences ? | ⚠️ | Le système identifie le thème de la facturation mais ne retrouve pas les passages décrivant précisément le calcul du coût. |
+| Que se passe-t-il si un patient est hospitalisé après son passage aux urgences ? | ⚠️ | Le système identifie correctement le thème de la question mais ne retrouve pas les passages expliquant précisément les conséquences de l'hospitalisation sur la facturation. |
+
+---
+
+# Résultats
+
+Le système est capable :
+
+- d'interroger un corpus documentaire local ;
+- de retrouver des passages documentaires ;
+- de générer une réponse à partir du contexte retrouvé ;
+- d'afficher les sources utilisées ;
+- de fonctionner entièrement en local.
+
+Le prototype est aujourd'hui fonctionnel de bout en bout.
+
+---
+
+# Analyse critique
+- Les mots-clés les plus fréquents reflètent une forte présence de diagnostics CIM‑10 dans le corpus. Des termes tels que « intoxication », « fracture », « lésion » ou « traumatique » apparaissent fréquemment car les listes réglementaires représentent une part importante des documents indexés.
+
+- La taille moyenne des passages est de 196 caractères, ce qui est très proche de la taille cible définie lors du chunking (200 caractères).
+La majorité des passages possède donc une taille homogène, ce qui facilite l'indexation vectorielle et la recherche sémantique. Quelques passages atypiques restent présents, avec une taille maximale de 2092 caractères, ce qui constitue une piste d'amélioration future.
+
+Les tests montrent que les limitations du système ne proviennent pas principalement du modèle de langage.
+
+Le principal problème est la qualité du retrieval.
+
+Dans plusieurs cas, des documents pertinents existent dans le corpus mais les passages réellement utiles ne sont pas sélectionnés lors de la recherche vectorielle.
+
+Cette expérience m'a permis de comprendre qu'un système RAG dépend autant de la qualité du moteur de recherche documentaire que du modèle de langage utilisé.
+
+---
+
+# Limites
+
+Les principales limites observées concernent :
+
+- la qualité du retrieval ;
+- certaines questions relatives aux listes réglementaires PE1 et PE2 ;
+- les questions nécessitant une recherche exacte sur les codes CIM-10 ;
+- les réponses liées à certains montants ou cas particuliers ;
+- les questions très spécifiques liées aux actes CCAM.
+
+---
+
+# Pistes d'amélioration
+
+- amélioration du retrieval ;
+- comparaison de plusieurs modèles d'embedding ;
+- découpage par paragraphes ou par titres ;
+- reranking des passages ;
+- moteur spécifique pour les listes PE1, PE2 et SU2 ;
+- recherche dédiée aux codes CIM-10 ;
+- historique des conversations ;
+- dashboard analytique plus complet.
+
+---
+
+
+# Bilan
+
+Le prototype NeuroLex RAG est aujourd'hui fonctionnel de bout en bout :
+
+- constitution du corpus ;
+- parsing multi-formats ;
+- génération des embeddings ;
+- indexation dans ChromaDB ;
+- génération des réponses avec Qwen 2.5 ;
+- interface Streamlit ;
+- affichage des sources ;
+- évaluation sur des questions métiers.
+
+Les résultats obtenus montrent que les principales améliorations futures concernent la qualité de la recherche documentaire et l'exploitation des listes réglementaires spécialisées.
 
 ---
 
