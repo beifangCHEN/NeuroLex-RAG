@@ -1,6 +1,21 @@
+# Environnement Python
 venv/
+.venv/
 __pycache__/
 *.pyc
 
-output/
+# Base vectorielle
 chroma_db/
+
+# Fichiers générés
+output/
+
+# Configuration locale
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# Système
+.DS_Store
