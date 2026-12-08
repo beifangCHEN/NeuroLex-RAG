@@ -1,6 +1,10 @@
 # NeuroLex RAG
 
-## Sujet
+Assistant RAG local spécialisé dans la facturation des forfaits supplémentaires des services d'urgence en France.
+
+---
+
+# Sujet
 
 Facturation des forfaits supplémentaires des services d'urgence en France.
 
@@ -15,7 +19,7 @@ J'ai découvert que ces suppléments ne sont pas facturés au hasard. Ils repose
 - des textes réglementaires ;
 - des arrêtés ;
 - des guides techniques ;
-- des listes CIM-10 officielles ;
+- des listes CIM‑10 officielles ;
 - des référentiels de facturation hospitalière.
 
 Je me suis alors demandé s'il était possible de développer un projet NeuroLex RAG capable de répondre à des problématiques réelles de facturation hospitalière.
@@ -38,7 +42,7 @@ Créer un assistant capable de :
 
 # Corpus documentaire
 
-Le corpus contient environ 24 documents.
+Le corpus contient environ **24 documents**.
 
 ## Sources principales
 
@@ -55,7 +59,7 @@ Le corpus contient environ 24 documents.
 ## Types de documents
 
 | Format | Nombre |
-|----------|----------|
+|----------|-----------:|
 | HTML | 8 |
 | PDF | 7 |
 | DOCX | 2 |
@@ -66,11 +70,29 @@ Le corpus contient environ 24 documents.
 
 L'utilisation de plusieurs formats permet de vérifier que le système fonctionne correctement avec différentes sources documentaires.
 
+Le corpus est relativement varié. Les formats dominants sont HTML (33,3 %) et PDF (29,2 %), ce qui est logique puisque la majorité des documents réglementaires proviennent de sites institutionnels et de textes officiels. Les autres formats permettent d'intégrer des listes réglementaires et des documents techniques.
+
 ---
 
-# Architecture du système
+# Architecture
 
-Documents -> Parsing -> Chunking -> Embeddings -> ChromaDB -> Recherche vectorielle -> Qwen 2.5 (Ollama) -> Réponse + Sources
+```text
+Documents
+   ↓
+Parsing
+   ↓
+Chunking
+   ↓
+Embeddings
+   ↓
+ChromaDB
+   ↓
+Recherche vectorielle
+   ↓
+Qwen 2.5 (Ollama)
+   ↓
+Réponse + Sources
+```
 
 ---
 
@@ -87,29 +109,53 @@ Documents -> Parsing -> Chunking -> Embeddings -> ChromaDB -> Recherche vectorie
 - python-docx
 - pandas
 
+### Pourquoi ?
+
+Ces bibliothèques permettent d'extraire automatiquement le texte de documents HTML, PDF, DOCX, CSV, TSV et XLSX.
+
+---
+
 ## Embeddings
 
 - sentence-transformers
 - paraphrase-multilingual-MiniLM-L12-v2
 
-Dimension des vecteurs :
+### Pourquoi ?
 
-```text
-384 dimensions
-```
+Ce modèle est léger, fonctionne localement et prend en charge le français.
+
+**Dimension des vecteurs : 384**
+
+---
 
 ## Base vectorielle
 
 - ChromaDB
+
+### Pourquoi ?
+
+ChromaDB permet de stocker localement les vecteurs, les textes et les métadonnées sans nécessiter de serveur externe.
+
+---
 
 ## LLM local
 
 - Ollama
 - Qwen2.5:3B
 
+### Pourquoi ?
+
+Qwen 2.5 offre un bon compromis entre qualité de réponse, rapidité et exécution locale.
+
+---
+
 ## Interface utilisateur
 
 - Streamlit
+
+### Pourquoi ?
+
+Streamlit permet de développer rapidement une interface web interactive entièrement en Python.
 
 ---
 
@@ -164,7 +210,19 @@ pour chaque passage.
 
 Pipeline :
 
-Question -> Recherche vectorielle -> Passages pertinents -> Qwen 2.5 -> Réponse -> Sources
+```text
+Question
+↓
+Recherche vectorielle
+↓
+Passages pertinents
+↓
+Qwen 2.5
+↓
+Réponse
+↓
+Sources
+```
 
 ## Étape 6 – Interface Web
 
@@ -172,11 +230,22 @@ Application Streamlit permettant :
 
 - une présentation du contexte métier ;
 - une visualisation des principaux forfaits et suppléments ;
-- la saisie d'une question ;
-- le choix parmi plusieurs questions de test ;
-- l'affichage de la réponse ;
-- l'affichage des sources et des extraits utilisés ;
-- la consultation des statistiques du corpus.
+- une zone de conversation ;
+- une liste de questions prédéfinies ;
+- la saisie libre de questions ;
+- le choix du nombre de passages (K) ;
+- l'affichage des réponses ;
+- l'affichage des sources et des extraits cités ;
+- une analyse du corpus documentaire.
+
+## Étape 7 – Datavisualisation
+
+Affichage de :
+
+- la répartition des documents par format ;
+- la taille des passages indexés ;
+- le nombre de passages par document ;
+- les statistiques globales du corpus.
 
 ---
 
@@ -192,7 +261,14 @@ source venv/bin/activate
 ## Installation des dépendances
 
 ```bash
+pip install --upgrade pip
 pip install -r requirements.txt
+```
+
+## Installation du modèle local
+
+```bash
+ollama pull qwen2.5:3b
 ```
 
 ## Démarrer Ollama
@@ -201,10 +277,21 @@ pip install -r requirements.txt
 ollama serve
 ```
 
-## Vérifier les modèles
+## Vérifier les modèles installés
 
 ```bash
 ollama list
+```
+
+## Reconstruction de la base vectorielle
+
+Si la base ChromaDB n'est pas présente :
+
+```bash
+python scripts/parser.py
+python scripts/chunker.py
+python scripts/embeddings.py
+python scripts/chroma_loader.py
 ```
 
 ## Lancer l'application
@@ -218,14 +305,25 @@ streamlit run app.py
 # Utilisation
 
 1. Ouvrir l'application Streamlit.
-2. Saisir une question dans le champ de recherche.
-3. Cliquer sur « Envoyer ».
-4. Consulter la réponse générée.
-5. Vérifier les sources affichées sous la réponse.
+2. Choisir une question prédéfinie ou saisir une question libre.
+3. Régler le nombre de passages utilisés (K).
+4. Cliquer sur « Envoyer ».
+5. Consulter la réponse générée.
+6. Vérifier les sources affichées sous la réponse.
 
 ---
 
 # Évaluation
+
+## Résumé des résultats
+
+- ✅ Réponses correctes : 3
+- ⚠️ Réponses partiellement correctes : 7
+- ❌ Réponses incorrectes : 0
+
+Les résultats montrent que le système répond correctement aux questions générales liées au FPU et aux forfaits des urgences.
+
+Les principales difficultés concernent l'identification des passages réglementaires les plus pertinents lorsque plusieurs documents traitent d'un même sujet.
 
 | Question | Résultat | Pourquoi ? |
 |-----------|-----------|-----------|
@@ -234,11 +332,11 @@ streamlit run app.py
 | Qu'est-ce qu'un forfait âge urgences (FU) ? | ✅ | Le système retrouve un passage précisant que plusieurs forfaits existent selon l'âge du patient et qu'ils sont pris en charge à 100 %. |
 | Qu'est-ce que le Forfait Patient Urgences (FPU) ? | ⚠️ | Le système retrouve des documents pertinents mais la définition produite reste partiellement inexacte. |
 | Quels suppléments peuvent être facturés après un passage aux urgences ? | ⚠️ | La thématique est correctement identifiée mais la liste des suppléments reste incomplète. |
-| Peut-on facturer plusieurs suppléments pour un même passage aux urgences ? | ⚠️ | Le système comprend le sujet et répond positivement, mais la justification réglementaire reste insuffisante. |
+| Peut-on facturer plusieurs suppléments pour un même passage aux urgences ? | ⚠️ | Le système comprend le sujet mais la justification réglementaire reste insuffisante. |
 | Quelle est la différence entre le forfait patient urgences (FPU) et le forfait âge urgences (FU) ? | ⚠️ | Les deux notions sont distinguées mais certaines explications restent imprécises. |
 | Qui est exonéré du FPU ? | ⚠️ | Le sujet est identifié mais les documents décrivant les exonérations ne sont pas retrouvés correctement. |
-| Comment est calculé le coût d'un passage aux urgences ? | ⚠️ | Le système identifie le thème de la facturation mais ne retrouve pas les passages décrivant précisément le calcul du coût. |
-| Que se passe-t-il si un patient est hospitalisé après son passage aux urgences ? | ⚠️ | Le système identifie correctement le thème de la question mais ne retrouve pas les passages expliquant précisément les conséquences de l'hospitalisation sur la facturation. |
+| Comment est calculé le coût d'un passage aux urgences ? | ⚠️ | Le système identifie la thématique mais ne retrouve pas les passages les plus pertinents. |
+| Que se passe-t-il si un patient est hospitalisé après son passage aux urgences ? | ⚠️ | Le système retrouve des documents proches du sujet mais ne répond pas précisément à la question. |
 
 ---
 
@@ -257,14 +355,25 @@ Le prototype est aujourd'hui fonctionnel de bout en bout.
 ---
 
 # Analyse critique
-- Les mots-clés les plus fréquents reflètent une forte présence de diagnostics CIM‑10 dans le corpus. Des termes tels que « intoxication », « fracture », « lésion » ou « traumatique » apparaissent fréquemment car les listes réglementaires représentent une part importante des documents indexés.
 
-- La taille moyenne des passages est de 196 caractères, ce qui est très proche de la taille cible définie lors du chunking (200 caractères).
-La majorité des passages possède donc une taille homogène, ce qui facilite l'indexation vectorielle et la recherche sémantique. Quelques passages atypiques restent présents, avec une taille maximale de 2092 caractères, ce qui constitue une piste d'amélioration future.
+Les mots-clés les plus fréquents reflètent une forte présence de diagnostics CIM‑10 dans le corpus. Des termes tels que :
+
+- intoxication ;
+- fracture ;
+- lésion ;
+- traumatique ;
+
+apparaissent fréquemment car les listes réglementaires représentent une part importante des documents indexés.
+
+La taille moyenne des passages est de **196 caractères**, ce qui est très proche de la taille cible définie lors du chunking (200 caractères).
+
+La majorité des passages possède donc une taille homogène, ce qui facilite l'indexation vectorielle et la recherche sémantique.
+
+Quelques passages atypiques restent présents, avec une taille maximale de 2092 caractères, ce qui constitue une piste d'amélioration future.
 
 Les tests montrent que les limitations du système ne proviennent pas principalement du modèle de langage.
 
-Le principal problème est la qualité du retrieval.
+Le principal problème identifié est la qualité du retrieval.
 
 Dans plusieurs cas, des documents pertinents existent dans le corpus mais les passages réellement utiles ne sont pas sélectionnés lors de la recherche vectorielle.
 
@@ -278,7 +387,7 @@ Les principales limites observées concernent :
 
 - la qualité du retrieval ;
 - certaines questions relatives aux listes réglementaires PE1 et PE2 ;
-- les questions nécessitant une recherche exacte sur les codes CIM-10 ;
+- les questions nécessitant une recherche exacte sur les codes CIM‑10 ;
 - les réponses liées à certains montants ou cas particuliers ;
 - les questions très spécifiques liées aux actes CCAM.
 
@@ -291,12 +400,11 @@ Les principales limites observées concernent :
 - découpage par paragraphes ou par titres ;
 - reranking des passages ;
 - moteur spécifique pour les listes PE1, PE2 et SU2 ;
-- recherche dédiée aux codes CIM-10 ;
+- recherche dédiée aux codes CIM‑10 ;
 - historique des conversations ;
-- dashboard analytique plus complet.
+- tableau de bord analytique plus complet.
 
 ---
-
 
 # Bilan
 
@@ -313,11 +421,13 @@ Le prototype NeuroLex RAG est aujourd'hui fonctionnel de bout en bout :
 
 Les résultats obtenus montrent que les principales améliorations futures concernent la qualité de la recherche documentaire et l'exploitation des listes réglementaires spécialisées.
 
+Ce projet m'a permis de comprendre qu'un système RAG dépend autant de la qualité de la recherche documentaire que du modèle de langage utilisé.
+
 ---
 
 # Auteur
 
-CHEN Beifang
+**CHEN Beifang**
 
 Master 1 IID
 
