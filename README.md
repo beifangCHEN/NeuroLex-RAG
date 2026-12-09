@@ -151,6 +151,8 @@ L'évaluation réalisée sur **10 questions métier** donne les résultats suiva
 | Réponses incorrectes | 0 | 0 % |
 | **Total** | **10** | **100 %** |
 
+Ces résultats proviennent de l'exécution du script `run_tests.py`.
+
 Ces résultats montrent que le système retrouve des informations pertinentes et répond correctement à certaines questions générales sur le FPU et les forfaits des urgences. Plusieurs réponses restent toutefois incomplètes ou insuffisamment précises sur les aspects réglementaires.
 
 ### Limites connues

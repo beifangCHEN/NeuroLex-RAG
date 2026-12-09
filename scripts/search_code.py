@@ -1,11 +1,13 @@
 import pandas as pd
 
-question = input("Question : ").strip().lower()
+question = input(
+    "Question : "
+).strip().lower()
 
 files = [
-    ("PE1", "documents/Liste PE1.xlsx"),
-    ("PE2", "documents/Liste PE2.xlsx"),
-    ("SU2", "documents/Liste SU2.xlsx")
+    ("PE1", "documents/XLSX_Liste PE1.xlsx"),
+    ("PE2", "documents/TSV_Liste PE2.tsv"),
+    ("SU2", "documents/CSV_Liste SU2.csv")
 ]
 
 found = False
@@ -14,10 +16,29 @@ for nom, path in files:
 
     try:
 
-        df = pd.read_excel(
-            path,
-            header=1
-        )
+        if path.endswith(".xlsx"):
+
+            df = pd.read_excel(
+                path,
+                header=1
+            )
+
+        elif path.endswith(".tsv"):
+
+            df = pd.read_csv(
+                path,
+                sep="\t"
+            )
+
+        elif path.endswith(".csv"):
+
+            df = pd.read_csv(
+                path
+            )
+
+        else:
+
+            continue
 
         df = df.fillna("")
 
@@ -33,7 +54,9 @@ for nom, path in files:
                 print("RESULTAT")
                 print("================\n")
 
-                print(f"Liste : {nom}")
+                print(
+                    f"Liste : {nom}"
+                )
 
                 print(
                     f"Code : {row.iloc[0]}"
