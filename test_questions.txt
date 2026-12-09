@@ -1,0 +1,11 @@
+1.Le forfait patient urgences est-il pris en charge par l'Assurance Maladie ?
+2.À quoi sert la réforme du financement des urgences ?
+3.Qu'est-ce qu'un forfait âge urgences (FU) ?
+4.Qu'est-ce que le Forfait Patient Urgences (FPU) ?
+5.Quels suppléments peuvent être facturés après un passage aux urgences ?
+6.Peut-on facturer plusieurs suppléments pour un même passage aux urgences ?
+7.Quelle est la différence entre le forfait patient urgences (FPU) et le forfait âge urgences (FU) ?
+8.Qui est exonéré du FPU ?
+9.Comment est calculé le coût d'un passage aux urgences ?
+10.Que se passe-t-il si un patient est hospitalisé après son passage aux urgences ?
+
