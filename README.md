@@ -165,6 +165,18 @@ Les principales limites observées concernent :
 
 Les tests indiquent que des documents pertinents sont parfois présents dans le corpus, mais que les passages les plus utiles ne sont pas toujours sélectionnés par la recherche vectorielle.
 
+### Expérimentation complémentaire
+
+Une expérimentation complémentaire a été menée à l'aide du script `search_code.py`.
+
+L'objectif était d'explorer une recherche exacte dans les listes réglementaires PE1, PE2 et SU2, afin d'améliorer le traitement de certaines questions portant sur les codes CIM-10 et les actes CCAM.
+
+Les premiers résultats étaient encourageants. Toutefois, cette approche s'éloignait du périmètre principal du projet, qui consiste à développer un système RAG documentaire reposant sur la recherche sémantique.
+
+J'ai donc choisi de mettre cette expérimentation en pause afin de me concentrer sur le développement et l'évaluation du système NeuroLex RAG, conformément aux objectifs du projet.
+
+Cette approche constitue néanmoins une piste d'amélioration future, notamment pour les questions nécessitant une recherche exacte dans des listes réglementaires fortement structurées.
+
 ### Pistes d'amélioration
 
 - Améliorer la stratégie de recherche documentaire.
